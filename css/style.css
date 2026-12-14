@@ -1,0 +1,209 @@
+
+/* =========================================
+   LEE CAVALCANTI / 09
+   GLOBAL DESIGN SYSTEM
+   ========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #08090b;
+  --surface: #0e1013;
+  --surface-2: #13161a;
+  --line: #292e35;
+
+  --text: #e7e9e7;
+  --muted: #858d91;
+  --accent: #b8c6b5;
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --font-display: "Manrope", sans-serif;
+
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+  --spotlight-size: 260px;
+}
+
+/* LIGHT THEME */
+
+body[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #e9e9e3;
+  --surface: #f3f3ed;
+  --surface-2: #dedfd7;
+  --line: #c7c9c0;
+
+  --text: #171a17;
+  --muted: #686f68;
+  --accent: #485b49;
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition:
+    background-color .35s ease,
+    color .35s ease;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* GLOBAL UTILITIES */
+
+.container {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.mono,
+.eyebrow,
+.meta,
+.section-index {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* THEME CONTROL */
+
+.theme-toggle {
+  position: fixed;
+  z-index: 10001;
+  right: 24px;
+  bottom: 24px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: .25s ease;
+  backdrop-filter: blur(12px);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.theme-toggle .theme-icon {
+  font-size: 14px;
+}
+
+/* CURSOR FLASHLIGHT */
+
+body.flashlight-enabled::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle var(--spotlight-size) at var(--cursor-x) var(--cursor-y),
+    transparent 0%,
+    rgba(0, 0, 0, .08) 45%,
+    rgba(0, 0, 0, .48) 100%
+  );
+
+  opacity: .9;
+  transition: opacity .2s ease;
+}
+
+body[data-theme="light"].flashlight-enabled::after {
+  background: radial-gradient(
+    circle var(--spotlight-size) at var(--cursor-x) var(--cursor-y),
+    transparent 0%,
+    rgba(40, 45, 35, .04) 48%,
+    rgba(40, 45, 35, .25) 100%
+  );
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  body.flashlight-enabled::after {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .theme-toggle {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
