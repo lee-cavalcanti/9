@@ -1,832 +1,106 @@
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="night">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b08">
-  <meta name="color-scheme" content="dark">
-
-  <meta
-    name="description"
-    content="The Burrow — a quiet personal corner of Lee Cavalcanti's digital world, somewhere between memory, imagination and sleep."
-  >
-
-  <meta name="author" content="Lee Cavalcanti">
-  <meta name="robots" content="index, follow">
-
-  <title>The Burrow — Lee Cavalcanti</title>
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="The Burrow — a quiet digital space by Lee Cavalcanti.">
+  <title>The Burrow — Private Frequency</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <style>
-    :root {
-      color-scheme: dark;
-
-      --bg: #080b08;
-      --panel: #0d120e;
-      --panel-light: #111811;
-      --line: #253027;
-      --text: #c8d0c5;
-      --muted: #849080;
-      --green: #9baa87;
-      --green-soft: #71836b;
-
-      --mono: "DM Mono", monospace;
-      --serif: "EB Garamond", serif;
-      --pixel: "Space Mono", monospace;
-
-      --container: 850px;
-      --transition: 220ms ease;
-    }
-
-    /* RESET */
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 30px;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(
-          ellipse at 50% 15%,
-          rgba(23, 35, 26, .8) 0%,
-          transparent 48%
-        ),
-        var(--bg);
-
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.8;
-
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      pointer-events: none;
-      opacity: .12;
-
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible {
-      outline: 1px solid var(--green);
-      outline-offset: 5px;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    ::selection {
-      background: var(--green);
-      color: var(--bg);
-    }
-
-    /* LAYOUT */
-
-    .container {
-      width: min(var(--container), calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .top,
-    main,
-    .footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* HEADER */
-
-    .top {
-      padding: 25px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .top-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .back {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      transition: color var(--transition);
-    }
-
-    .back:hover {
-      color: var(--green);
-    }
-
-    .coordinates {
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .1em;
-      text-align: right;
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 105px 0 85px;
-      text-align: center;
-    }
-
-    .system-label {
-      color: var(--green);
-      font-size: 9px;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      margin: 18px 0 12px;
-      font-family: var(--serif);
-      font-size: clamp(65px, 12vw, 112px);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -.04em;
-    }
-
-    .hero h1 em {
-      color: var(--green);
-      font-weight: 400;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin: 35px 0;
-
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .15em;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    .intro {
-      max-width: 590px;
-      margin-inline: auto;
-
-      color: #a5afa0;
-      font-family: var(--serif);
-      font-size: 21px;
-      line-height: 1.65;
-    }
-
-    .intro em {
-      color: var(--green);
-    }
-
-    /* CLOCK */
-
-    .clock-area {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 30px;
-
-      margin-top: 40px;
-
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .1em;
-    }
-
-    .clock-area strong {
-      color: var(--text);
-      font-weight: 400;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* SECTIONS */
-
-    .section {
-      padding: 55px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-title {
-      margin-bottom: 25px;
-
-      color: var(--green);
-      font-size: 9px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    /* ABOUT */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      min-height: 125px;
-      padding: 23px;
-
-      background: linear-gradient(
-        145deg,
-        var(--panel-light),
-        #0b0f0b
-      );
-
-      border: 1px solid var(--line);
-
-      transition:
-        border-color var(--transition),
-        background var(--transition),
-        transform var(--transition);
-    }
-
-    .card:hover {
-      border-color: #52634f;
-      background: linear-gradient(
-        145deg,
-        #162017,
-        #0b100b
-      );
-
-      transform: translateY(-3px);
-    }
-
-    .card-label {
-      margin-bottom: 12px;
-
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .card-value {
-      color: var(--text);
-      font-family: var(--serif);
-      font-size: 23px;
-      line-height: 1.3;
-    }
-
-    .card-note {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    /* MANIFESTO */
-
-    .manifesto {
-      max-width: 650px;
-
-      color: #b9c3b5;
-      font-family: var(--serif);
-      font-size: 25px;
-      line-height: 1.7;
-    }
-
-    .manifesto em {
-      color: var(--green);
-    }
-
-    /* INTERESTS */
-
-    .interests {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .interest {
-      padding: 8px 12px;
-
-      border: 1px solid var(--line);
-
-      color: #a2ad9c;
-      font-size: 10px;
-
-      transition:
-        border-color var(--transition),
-        color var(--transition),
-        background var(--transition);
-    }
-
-    .interest:hover {
-      border-color: var(--green);
-      color: var(--green);
-      background: rgba(155, 170, 135, .04);
-    }
-
-    /* NOTE */
-
-    .note {
-      padding: 22px 25px;
-
-      background: #101610;
-      border-left: 2px solid var(--green);
-
-      color: #aab5a5;
-      font-family: var(--serif);
-      font-size: 19px;
-      font-style: italic;
-      line-height: 1.7;
-    }
-
-    .note-author {
-      display: block;
-      margin-top: 12px;
-
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 9px;
-      font-style: normal;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    /* MUSIC */
-
-    .music {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-
-      padding: 18px;
-
-      border: 1px solid var(--line);
-      background: #0c100c;
-    }
-
-    .music-title {
-      color: var(--text);
-      font-family: var(--serif);
-      font-size: 20px;
-    }
-
-    .music-subtitle {
-      color: var(--muted);
-      font-size: 9px;
-    }
-
-    .music-icon {
-      flex-shrink: 0;
-      color: var(--green);
-      font-size: 20px;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      padding: 55px 0 35px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .12em;
-      text-align: center;
-    }
-
-    .footer-mark {
-      margin-bottom: 12px;
-
-      color: var(--green);
-      font-family: var(--serif);
-      font-size: 35px;
-    }
-
-    .footer a {
-      transition: color var(--transition);
-    }
-
-    .footer a:hover {
-      color: var(--green);
-    }
-
-    .footer-meta {
-      margin-top: 12px;
-    }
-
-    .footer-link {
-      margin-top: 20px;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 580px) {
-      .container {
-        width: calc(100% - 32px);
-      }
-
-      .top-inner {
-        align-items: flex-start;
-      }
-
-      .coordinates {
-        font-size: 8px;
-      }
-
-      .hero {
-        padding: 75px 0 60px;
-      }
-
-      .hero h1 {
-        font-size: clamp(58px, 16vw, 85px);
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .clock-area {
-        flex-direction: column;
-        gap: 5px;
-      }
-
-      .intro {
-        font-size: 19px;
-      }
-
-      .manifesto {
-        font-size: 22px;
-      }
-
-      .card {
-        min-height: 110px;
-      }
-
-      .music {
-        align-items: flex-start;
-      }
-
-      .music-title {
-        font-size: 18px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .back {
-        font-size: 9px;
-      }
-
-      .coordinates {
-        max-width: 110px;
-        line-height: 1.6;
-      }
-
-      .section {
-        padding: 42px 0;
-      }
-
-      .note {
-        padding: 18px;
-        font-size: 17px;
-      }
-    }
-
-    /* REDUCED MOTION */
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 
-<body>
+<body class="burrow-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-  <header class="top">
-    <div class="container top-inner">
-      <a href="index.html" class="back">
-        &larr; Return to surface
-      </a>
+  <header class="topbar burrow-topbar">
+    <a class="brand" href="index.html">LEE<span>®</span></a>
+    <div class="top-meta"><span>PRIVATE FREQUENCY</span><span class="meta-separator">/</span><span>09</span></div>
 
-      <div class="coordinates">
-        PRIVATE FREQUENCY / 09
-      </div>
+    <nav class="nav" aria-label="Burrow navigation">
+      <a href="index.html">RETURN TO THE SURFACE ↗</a>
+    </nav>
+
+    <div class="utilities">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to day mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">DAY MODE</span>
+      </button>
     </div>
   </header>
 
-  <main>
+  <main id="main" class="burrow-main">
+    <div class="burrow-topline">
+      <span>AN UNFINISHED PLACE</span>
+      <span>NO AUDIENCE REQUIRED</span>
+    </div>
 
-    <!-- HERO -->
+    <section class="burrow-hero">
+      <p class="micro-label">A SMALL PLACE TO DISAPPEAR INTO</p>
+      <h1>THE<br><em>BURROW.</em></h1>
+      <p class="burrow-subtitle">PRIVATE FREQUENCY / OPEN WHENEVER</p>
+    </section>
 
-    <section class="hero">
-      <div class="container">
+    <section class="burrow-note">
+      <span class="micro-label">FIELD NOTE / 001</span>
+      <p class="burrow-quote">
+        “Somewhere between the noise and the silence,
+        there is a place that asks nothing.”
+      </p>
+      <p class="burrow-signature">— A NOTE TO SELF</p>
+    </section>
 
-        <div class="system-label">
-          You found the entrance.
-        </div>
-
-        <h1>The <em>Burrow.</em></h1>
-
-        <div class="subtitle">
-          A small place beneath the noise.
-        </div>
-
-        <div class="divider">
-          EST. 1996
-        </div>
-
-        <p class="intro">
-          Not everything needs to be seen.
-          Some things are better kept in a quiet corner,
-          somewhere between
-          <em>memory, imagination and sleep.</em>
+    <section class="burrow-grid">
+      <article class="burrow-card">
+        <span class="micro-label">01 / ATMOSPHERE</span>
+        <h2>Quiet<br><em>observations.</em></h2>
+        <p>
+          A collection of passing thoughts, fragments, images,
+          unfinished ideas and things worth keeping.
         </p>
+      </article>
 
-        <div class="clock-area" aria-label="Local date and time in Bahia, Brazil">
-          <div>
-            LOCAL TIME:
-            <strong id="clock">--:--:--</strong>
-          </div>
+      <article class="burrow-card burrow-card-dark">
+        <span class="micro-label">02 / FREQUENCY</span>
+        <span class="burrow-symbol" aria-hidden="true">✳</span>
+        <h2>Stay a little.</h2>
+        <p>No schedule. No performance. No need to explain.</p>
+      </article>
 
-          <div>
-            DATE:
-            <strong id="date">--</strong>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-
-    <section class="section" aria-labelledby="about-title">
-      <div class="container">
-
-        <h2 class="section-title" id="about-title">
-          01 / A few things about me
-        </h2>
-
-        <div class="about-grid">
-
-          <article class="card">
-            <div class="card-label">Name</div>
-            <div class="card-value">Lee</div>
-            <div class="card-note">
-              Lee Cavalcanti, officially.
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-label">Born</div>
-            <div class="card-value">July 1996</div>
-            <div class="card-note">
-              Somewhere in the middle of the year.
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-label">Personality</div>
-            <div class="card-value">INTJ</div>
-            <div class="card-note">
-              04 · Medieval / dark romantic.
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-label">Astrology</div>
-            <div class="card-value">Cancer ☾</div>
-            <div class="card-note">
-              Taurus rising · Aries moon.
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-label">Somewhere</div>
-            <div class="card-value">Bahia, Brazil</div>
-            <div class="card-note">
-              Between the Atlantic Forest and the sea.
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-label">Current state</div>
-            <div class="card-value">Observing.</div>
-            <div class="card-note">
-              Usually somewhere quiet.
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- MANIFESTO -->
-
-    <section class="section" aria-labelledby="manifesto-title">
-      <div class="container">
-
-        <h2 class="section-title" id="manifesto-title">
-          02 / A personal manifesto
-        </h2>
-
-        <p class="manifesto">
-          I like silence, old books, distant places,
-          the sea after sunset and the strange feeling
-          of being awake when the world is asleep.
-          <em>I collect thoughts more often than things.</em>
-          I find comfort in details that most people overlook.
+      <article class="burrow-card">
+        <span class="micro-label">03 / ARCHIVE</span>
+        <h2>Things<br><em>unfinished.</em></h2>
+        <p>
+          Personal experiments and small discoveries.
+          This space is allowed to change slowly.
         </p>
-
-      </div>
+      </article>
     </section>
 
-    <!-- INTERESTS -->
-
-    <section class="section" aria-labelledby="interests-title">
-      <div class="container">
-
-        <h2 class="section-title" id="interests-title">
-          03 / Things I keep close
-        </h2>
-
-        <div class="interests">
-          <span class="interest">The ocean</span>
-          <span class="interest">Rainy evenings</span>
-          <span class="interest">Moon watching</span>
-          <span class="interest">Dark literature</span>
-          <span class="interest">Kafka</span>
-          <span class="interest">Hilda Hilst</span>
-          <span class="interest">Old internet</span>
-          <span class="interest">Visual arts</span>
-          <span class="interest">Typography</span>
-          <span class="interest">Waterfalls</span>
-          <span class="interest">Quiet mornings</span>
-          <span class="interest">The night sky</span>
-          <span class="interest">Analog aesthetics</span>
-          <span class="interest">Writing</span>
-          <span class="interest">Astronomy</span>
-        </div>
-
-      </div>
+    <section class="burrow-end">
+      <p>YOU CAN LEAVE<br><em>THE LIGHT ON.</em></p>
+      <span>END OF TRANSMISSION / 09</span>
     </section>
-
-    <!-- NOTE -->
-
-    <section class="section" aria-labelledby="note-title">
-      <div class="container">
-
-        <h2 class="section-title" id="note-title">
-          04 / A thought left here
-        </h2>
-
-        <blockquote class="note">
-          "There is a particular kind of peace in being
-          somewhere you do not have to explain yourself."
-
-          <span class="note-author">
-            — A note from the burrow
-          </span>
-        </blockquote>
-
-      </div>
-    </section>
-
-    <!-- CURRENT FREQUENCY -->
-
-    <section class="section" aria-labelledby="frequency-title">
-      <div class="container">
-
-        <h2 class="section-title" id="frequency-title">
-          05 / Current frequency
-        </h2>
-
-        <div class="music">
-          <div>
-            <div class="music-title">
-              Silence is also a soundtrack.
-            </div>
-
-            <div class="music-subtitle">
-              Ambient thoughts / Late night / No rush.
-            </div>
-          </div>
-
-          <div class="music-icon" aria-hidden="true">
-            ♫
-          </div>
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
-  <!-- FOOTER -->
-
-  <footer class="footer">
-    <div class="container">
-
-      <div class="footer-mark" aria-hidden="true">
-        ✳
-      </div>
-
-      <div>
-        YOU CAN LEAVE THE LIGHT ON.
-      </div>
-
-      <div class="footer-meta">
-        THE BURROW / LEE CAVALCANTI / 2026
-      </div>
-
-      <div class="footer-link">
-        <a href="index.html">
-          BACK TO THE SURFACE &uarr;
-        </a>
-      </div>
-
+  <footer class="footer burrow-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="index.html">LEE<span>®</span></a>
+      <span>THE BURROW / PRIVATE FREQUENCY</span>
+      <a href="index.html" class="back-top">BACK TO THE SURFACE ↑</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> LEE CAVALCANTI.</span>
+      <span>THIS PLACE BELONGS TO NO ONE ELSE.</span>
+      <span class="burrow-mark">·</span>
     </div>
   </footer>
-
-  <script>
-    "use strict";
-
-    const TIME_ZONE = "America/Bahia";
-
-    const clockElement = document.getElementById("clock");
-    const dateElement = document.getElementById("date");
-
-    const timeFormatter = new Intl.DateTimeFormat("en-GB", {
-      timeZone: TIME_ZONE,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    });
-
-    const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-      timeZone: TIME_ZONE,
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    });
-
-    function updateClock() {
-      const now = new Date();
-
-      clockElement.textContent = timeFormatter.format(now);
-      dateElement.textContent = dateFormatter.format(now);
-    }
-
-    updateClock();
-
-    setInterval(updateClock, 1000);
-  </script>
-
 </body>
 </html>
