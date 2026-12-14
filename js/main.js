@@ -4,29 +4,39 @@
    GLOBAL INTERACTIONS
    ========================================= */
 
+"use strict";
+
 document.addEventListener("DOMContentLoaded", () => {
 
   /* -----------------------------------------
      THEME: DAY / NIGHT
   ----------------------------------------- */
 
-  const savedTheme = localStorage.getItem("lee-theme");
+  const THEME_KEY = "lee-theme";
+  const VALID_THEMES = ["dark", "light"];
 
-  const preferredTheme = window.matchMedia(
-    "(prefers-color-scheme: light)"
-  ).matches ? "light" : "dark";
+  const themeToggle = document.getElementById("themeToggle");
 
-  let currentTheme = savedTheme || preferredTheme;
+  const getPreferredTheme = () => {
+    return window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  };
 
-  function applyTheme(theme) {
-    currentTheme = theme;
+  const getSavedTheme = () => {
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
 
-    document.body.dataset.theme = theme;
+      return VALID_THEMES.includes(savedTheme)
+        ? savedTheme
+        : null;
+    } catch (error) {
+      return null;
+    }
+  };
 
-    localStorage.setItem("lee-theme", theme);
-
-    updateThemeButton();
-  }
+  let currentTheme = getSavedTheme() || getPreferredTheme();
 
   function updateThemeButton() {
     const button = document.getElementById("themeToggle");
@@ -36,32 +46,61 @@ document.addEventListener("DOMContentLoaded", () => {
     const icon = button.querySelector(".theme-icon");
     const label = button.querySelector(".theme-label");
 
-    if (currentTheme === "dark") {
-      icon.textContent = "☼";
-      label.textContent = "Day mode";
-      button.setAttribute("aria-label", "Switch to day mode");
-    } else {
-      icon.textContent = "☾";
-      label.textContent = "Night mode";
-      button.setAttribute("aria-label", "Switch to night mode");
+    const isDark = currentTheme === "dark";
+
+    if (icon) {
+      icon.textContent = isDark ? "☼" : "☾";
     }
+
+    if (label) {
+      label.textContent = isDark ? "Day mode" : "Night mode";
+    }
+
+    button.setAttribute(
+      "aria-label",
+      isDark ? "Switch to day mode" : "Switch to night mode"
+    );
+
+    button.setAttribute("aria-pressed", String(!isDark));
+  }
+
+  function applyTheme(theme, save = true) {
+    if (!VALID_THEMES.includes(theme)) {
+      theme = "dark";
+    }
+
+    currentTheme = theme;
+
+    document.body.dataset.theme = currentTheme;
+
+    if (save) {
+      try {
+        localStorage.setItem(THEME_KEY, currentTheme);
+      } catch (error) {
+        // Theme still works when storage is unavailable.
+      }
+    }
+
+    updateThemeButton();
   }
 
   function createThemeButton() {
-    if (document.getElementById("themeToggle")) return;
+    let button = document.getElementById("themeToggle");
 
-    const button = document.createElement("button");
+    if (!button) {
+      button = document.createElement("button");
 
-    button.id = "themeToggle";
-    button.className = "theme-toggle";
-    button.type = "button";
+      button.id = "themeToggle";
+      button.className = "theme-toggle";
+      button.type = "button";
 
-    button.setAttribute("aria-label", "Change color theme");
+      button.innerHTML = `
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="theme-label"></span>
+      `;
 
-    button.innerHTML = `
-      <span class="theme-icon" aria-hidden="true">☼</span>
-      <span class="theme-label">Day mode</span>
-    `;
+      document.body.appendChild(button);
+    }
 
     button.addEventListener("click", () => {
       const nextTheme =
@@ -69,8 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       applyTheme(nextTheme);
     });
-
-    document.body.appendChild(button);
 
     updateThemeButton();
   }
@@ -81,33 +118,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* -----------------------------------------
      REAL-TIME CLOCK
+     BAHIA / BRAZIL
   ----------------------------------------- */
+
+  const TIME_ZONE = "America/Bahia";
+
+  const clock = document.getElementById("clock");
+  const date = document.getElementById("date");
+
+  const timeFormatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TIME_ZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+
+  const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TIME_ZONE,
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
 
   function updateClock() {
     const now = new Date();
 
-    const clock = document.getElementById("clock");
-    const date = document.getElementById("date");
-
     if (clock) {
-      clock.textContent = now.toLocaleTimeString("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
+      clock.textContent = timeFormatter.format(now);
     }
 
     if (date) {
-      date.textContent = now.toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
+      date.textContent = dateFormatter.format(now);
     }
   }
 
-  updateClock();
-  setInterval(updateClock, 1000);
+  if (clock || date) {
+    updateClock();
+
+    setInterval(updateClock, 1000);
+  }
 
 
   /* -----------------------------------------
@@ -116,40 +166,84 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const supportsFinePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)"
-  ).matches;
+  );
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
-  ).matches;
+  );
 
-  if (supportsFinePointer && !prefersReducedMotion) {
+  const canUseFlashlight = () => {
+    return supportsFinePointer.matches &&
+      !prefersReducedMotion.matches;
+  };
+
+  function enableFlashlight() {
+    if (!canUseFlashlight()) {
+      document.body.classList.remove("flashlight-enabled");
+      return;
+    }
 
     document.body.classList.add("flashlight-enabled");
-
-    document.addEventListener("pointermove", (event) => {
-      document.documentElement.style.setProperty(
-        "--cursor-x",
-        `${event.clientX}px`
-      );
-
-      document.documentElement.style.setProperty(
-        "--cursor-y",
-        `${event.clientY}px`
-      );
-    }, { passive: true });
-
-    document.addEventListener("pointerleave", () => {
-      document.documentElement.style.setProperty(
-        "--cursor-x",
-        "50vw"
-      );
-
-      document.documentElement.style.setProperty(
-        "--cursor-y",
-        "50vh"
-      );
-    });
-
   }
+
+  function updateFlashlight(event) {
+    if (!canUseFlashlight()) return;
+
+    document.documentElement.style.setProperty(
+      "--cursor-x",
+      `${event.clientX}px`
+    );
+
+    document.documentElement.style.setProperty(
+      "--cursor-y",
+      `${event.clientY}px`
+    );
+  }
+
+  function resetFlashlight() {
+    document.documentElement.style.setProperty(
+      "--cursor-x",
+      "50vw"
+    );
+
+    document.documentElement.style.setProperty(
+      "--cursor-y",
+      "50vh"
+    );
+  }
+
+  enableFlashlight();
+
+  document.addEventListener(
+    "pointermove",
+    updateFlashlight,
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "pointerleave",
+    resetFlashlight
+  );
+
+  supportsFinePointer.addEventListener(
+    "change",
+    enableFlashlight
+  );
+
+  prefersReducedMotion.addEventListener(
+    "change",
+    enableFlashlight
+  );
+
+
+  /* -----------------------------------------
+     CURRENT YEAR
+  ----------------------------------------- */
+
+  const yearElements = document.querySelectorAll("[data-year]");
+
+  yearElements.forEach((element) => {
+    element.textContent = new Date().getFullYear();
+  });
 
 });
