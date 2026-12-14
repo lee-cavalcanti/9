@@ -1,0 +1,224 @@
+from pathlib import Path
+import zipfile
+
+root = Path("/mnt/data/lee-cavalcanti-site")
+(root / "css").mkdir(parents=True, exist_ok=True)
+(root / "js").mkdir(parents=True, exist_ok=True)
+(root / "assets").mkdir(parents=True, exist_ok=True)
+
+files = {
+"index.html": r'''<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Lee Cavalcanti — independent designer, front-end developer and multidisciplinary creative from Bahia, Brazil.">
+  <title>Lee Cavalcanti® — Independent Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script>
+</head>
+<body class="cursor-glow">
+  <div class="cursor-light" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html">LEE<span>®</span></a>
+    <div class="top-meta"><span class="live-dot"></span><span>INDEPENDENT PRACTICE</span><span class="top-sep">/</span><span>BAHIA, BR</span></div>
+    <nav class="nav">
+      <a href="#work">WORK</a><a href="cv.html">CV / PROFILE</a><a href="burrow.html">BURROW ↘</a>
+    </nav>
+    <div class="utilities"><div class="clock" aria-label="Local time"><span id="clock">--:--:--</span><small>BRT</small></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to day mode" title="Switch day/night mode"><span class="theme-icon">☼</span><span class="theme-label">DAY MODE</span></button></div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-topline mono"><span>DESIGN / CODE / LANGUAGE / IMAGE</span><span>EST. 2015 — NOW</span></div>
+      <div class="hero-content">
+        <p class="hero-index mono">[ DIGITAL OBJECTS & OTHER CURIOSITIES ]</p>
+        <h1>LEE<br><span class="outline">CAVALCANTI</span><i>®</i></h1>
+        <div class="hero-bottom">
+          <p class="hero-statement">Independent designer & front-end developer.<br><em>Making thoughtful things for the digital world.</em></p>
+          <div class="hero-location mono"><span class="crosshair">⌖</span><span>BAHIA, BRAZIL<br>WORKING WORLDWIDE</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll mono"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>↓</span></div>
+      <div class="hero-coordinate mono">14°27′ S&nbsp; 39°00′ W / APPROX.</div>
+    </section>
+
+    <section class="manifesto section-wrap">
+      <div class="section-tag mono"><span>01</span><span>INTRODUCTION</span></div>
+      <div class="manifesto-grid">
+        <h2>Between the<br>functional and<br>the <em>unexpected.</em></h2>
+        <div class="manifesto-copy"><p class="lead">A multidisciplinary practice shaped by design, technology, language and visual culture.</p><p>Since 2015, I've worked independently across websites, visual identities, graphic design, literary translation, writing, editing and visual experimentation. I like clear structures, unusual references and digital spaces with a point of view.</p><a class="arrow-link" href="cv.html">A more formal introduction <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="work section-wrap" id="work">
+      <div class="section-tag mono"><span>02</span><span>SELECTED WORK</span><span class="tag-right">A SMALL INDEX OF RECENT WORLDS</span></div>
+      <div class="work-heading"><h2>Made, built<br>& <em>imagined.</em></h2><p>Client collaborations, independent concepts and experiments. A growing archive rather than a finished list.</p></div>
+      <div class="work-filters mono" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">ALL <span>07</span></button><button class="filter" data-filter="web" aria-pressed="false">WEB</button><button class="filter" data-filter="design" aria-pressed="false">DESIGN</button><button class="filter" data-filter="concept" aria-pressed="false">CONCEPTS</button></div>
+      <div class="work-grid">
+        <article class="work-card wide" data-kind="web"><a class="work-art art-produzae" href="https://github.com/lee-cavalcanti" target="_blank" rel="noreferrer"><span class="art-meta mono">01 / CLIENT COLLABORATION</span><b>PRODUZAÊ<span>®</span></b><span class="art-foot mono">CULTURE · PRODUCTION · DIGITAL</span></a><div class="work-caption"><div><span class="mono">WEB DESIGN / DEVELOPMENT</span><h3>Produzaê — Institutional website</h3><p>Digital presence for an independent audiovisual production initiative.</p></div><span class="work-year mono">2026</span></div></article>
+        <article class="work-card" data-kind="concept"><a class="work-art art-kiri" href="https://github.com/lee-cavalcanti" target="_blank" rel="noreferrer"><span class="art-meta mono">02 / INDEPENDENT CONCEPT</span><b>KIRI</b><span class="art-foot mono">SOUND ARCHIVE / TOKYO</span></a><div class="work-caption"><div><span class="mono">DIGITAL CONCEPT</span><h3>KIRI — Sound Archive</h3><p>An imagined home for underground sound and selected tapes.</p></div><span class="work-year mono">2026</span></div></article>
+        <article class="work-card" data-kind="design"><a class="work-art art-kasumi" href="https://github.com/lee-cavalcanti/kasumi-fashion-archive" target="_blank" rel="noreferrer"><span class="art-meta mono">03 / INDEPENDENT CONCEPT</span><b>霞</b><span class="art-foot mono">FASHION / IMAGE / ARCHIVE</span></a><div class="work-caption"><div><span class="mono">EDITORIAL / WEB DESIGN</span><h3>Kasumi — Fashion Archive</h3><p>Editorial fashion direction and an experimental digital archive.</p></div><span class="work-year mono">2026</span></div></article>
+        <article class="work-card" data-kind="web"><a class="work-art art-surf" href="https://github.com/lee-cavalcanti" target="_blank" rel="noreferrer"><span class="art-meta mono">04 / WEB CONCEPT</span><b>BAHIA<br>COAST</b><span class="art-foot mono">SURF / EVENT / COASTAL CULTURE</span></a><div class="work-caption"><div><span class="mono">WEB DESIGN</span><h3>Bahia Coast Surf Pro</h3><p>A surf event website concept inspired by the coast of Bahia.</p></div><span class="work-year mono">2026</span></div></article>
+        <article class="work-card" data-kind="web"><a class="work-art art-udinese" href="https://github.com/lee-cavalcanti/udinese-calcio-brasil" target="_blank" rel="noreferrer"><span class="art-meta mono">05 / INDEPENDENT PROJECT</span><b>UDINESE</b><span class="art-foot mono">CALCIO BRASIL / FOOTBALL</span></a><div class="work-caption"><div><span class="mono">FRONT-END / CONTENT SYSTEM</span><h3>Udinese Calcio Brasil</h3><p>A fan-oriented digital project with player information and custom content.</p></div><span class="work-year mono">2026</span></div></article>
+        <article class="work-card" data-kind="design"><a class="work-art art-n9" href="https://github.com/lee-cavalcanti/project-archive" target="_blank" rel="noreferrer"><span class="art-meta mono">06 / PERSONAL ARCHIVE</span><b>N9<span>_</span></b><span class="art-foot mono">SELECTED WORK / EXPERIMENTS</span></a><div class="work-caption"><div><span class="mono">DESIGN / DEVELOPMENT</span><h3>N9 — Project Archive</h3><p>A curated index of independent work, collaborations and creative practice.</p></div><span class="work-year mono">2026</span></div></article>
+        <article class="work-card" data-kind="concept"><a class="work-art art-burrow" href="burrow.html"><span class="art-meta mono">07 / A SIDE DOOR</span><b>↓</b><span class="art-foot mono">A QUIETER PLACE / ENTER THE BURROW</span></a><div class="work-caption"><div><span class="mono">PERSONAL / EXPERIMENTAL</span><h3>The Burrow</h3><p>A small room away from the portfolio. Lower volume, softer light.</p></div><span class="work-year mono">ONGOING</span></div></article>
+      </div>
+      <div class="archive-cta"><span class="mono">THE INDEX IS ALWAYS GROWING.</span><a class="arrow-link" href="https://github.com/lee-cavalcanti" target="_blank" rel="noreferrer">OPEN GITHUB ARCHIVE <span>↗</span></a></div>
+    </section>
+
+    <section class="statement-band"><span class="mono">NOT EVERYTHING NEEDS TO BE LOUD.</span><span class="statement-symbol">✳</span><span class="serif">Make room for meaning.</span></section>
+
+    <section class="contact section-wrap" id="contact">
+      <div class="section-tag mono"><span>03</span><span>CONTACT</span></div>
+      <div class="contact-grid"><div><h2>Something<br>on your <em>mind?</em></h2><p>For projects, collaborations and conversations that could become something interesting.</p></div><div class="contact-links"><a href="mailto:leecalmon@gmail.com"><span class="mono">EMAIL</span><b>leecalmon@gmail.com ↗</b></a><a href="https://www.linkedin.com/in/leecavalcanti/" target="_blank" rel="noreferrer"><span class="mono">LINKEDIN</span><b>Professional profile ↗</b></a><a href="https://github.com/lee-cavalcanti" target="_blank" rel="noreferrer"><span class="mono">GITHUB</span><b>Code & repositories ↗</b></a><a href="cv.html"><span class="mono">CURRICULUM</span><b>View professional CV ↗</b></a></div></div>
+    </section>
+
+    <section class="map-section section-wrap">
+      <div class="section-tag mono"><span>04</span><span>FIELD NOTES / LOCATION</span></div>
+      <div class="map-grid"><div><h2>Rooted here.<br><em>Open elsewhere.</em></h2><p>Based in Bahia, on Brazil's northeastern coast. Working remotely with people, places and ideas across borders.</p><span class="mono map-coords">SERRA GRANDE REGION · BAHIA · BR</span></div><div class="map-frame"><iframe title="Map showing the Serra Grande region in Bahia, Brazil" src="https://www.openstreetmap.org/export/embed.html?bbox=-39.12%2C-14.52%2C-38.88%2C-14.34&layer=mapnik&marker=-14.43%2C-39.00" loading="lazy"></iframe><a class="map-open mono" href="https://www.openstreetmap.org/?mlat=-14.43&mlon=-39.00#map=12/-14.43/-39.00" target="_blank" rel="noreferrer">OPEN MAP ↗</a></div></div>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="#">LEE<span>®</span></a><span class="mono">INDEPENDENT PRACTICE / BAHIA, BRAZIL</span><span class="mono">© <span id="year">2026</span> LEE CAVALCANTI</span><a class="mono" href="#">BACK TO TOP ↑</a></footer>
+</body></html>''',
+"cv.html": r'''<!doctype html>
+<html lang="en" data-theme="night">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050505"><title>Professional Profile & CV — Lee Cavalcanti</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head>
+<body class="cursor-glow"><div class="cursor-light" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="index.html">LEE<span>®</span></a><div class="top-meta"><span class="live-dot"></span><span>PROFESSIONAL PROFILE</span></div><nav class="nav"><a href="index.html">HOME</a><a href="index.html#work">WORK</a><a href="burrow.html">BURROW ↘</a></nav><div class="utilities"><div class="clock"><span id="clock">--:--:--</span><small>BRT</small></div><button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-icon">☼</span><span class="theme-label">DAY MODE</span></button></div></header>
+<main class="cv-page">
+  <div class="cv-top mono"><a href="index.html">← RETURN TO MAIN SITE</a><span>CURRICULUM VITAE / PROFILE</span><span>UPDATED — DEC 2026</span></div>
+  <section class="cv-hero"><div><p class="mono cv-kicker">PROFESSIONAL PROFILE / 001</p><h1>Lee<br><em>Cavalcanti.</em></h1><p class="cv-role">Front-end Developer & Digital Designer<br>Multidisciplinary Creative</p></div><div class="cv-side"><div class="cv-stamp">LC<br><span>®</span></div><p class="mono">BAHIA, BRAZIL<br>REMOTE / INTERNATIONAL<br>HE / HIM</p><a class="cv-email" href="mailto:leecalmon@gmail.com">LEECALMON@GMAIL.COM ↗</a></div></section>
+  <section class="cv-summary"><div class="cv-label mono">01 / SUMMARY</div><div><p class="cv-lead">Independent creative professional working across digital design, front-end development, visual communication, writing and language.</p><p>Since 2015, I have developed an interdisciplinary practice combining website creation, graphic and web design, visual identities, literary translation and adaptation, writing, proofreading and visual arts. My work moves between technical implementation and conceptual direction, with an emphasis on clarity, research, detail and purposeful communication. Based in Northeast Brazil, I work remotely and have collaborated with projects and clients in Brazil and internationally.</p></div></section>
+  <section class="cv-section"><div class="cv-label mono">02 / PROFESSIONAL EXPERIENCE</div><div class="cv-content">
+    <article class="cv-entry"><div class="cv-entry-meta mono"><span>2015 — PRESENT</span><span>INDEPENDENT / FREELANCE</span></div><h2>Independent Designer & Front-end Developer</h2><p class="cv-sub">Digital design · Website development · Visual communication</p><ul><li>Plan, design and develop websites and digital experiences from initial structure to front-end implementation.</li><li>Build responsive interfaces using HTML, CSS and JavaScript, with attention to accessibility, usability and maintainable code.</li><li>Create visual identities, graphic assets, layouts and communication materials for independent and client-led projects.</li><li>Translate project requirements into coherent visual systems, page structures and functional interactions.</li><li>Manage independent projects from research and concept development through production, refinement and delivery.</li></ul></article>
+    <article class="cv-entry"><div class="cv-entry-meta mono"><span>2015 — PRESENT</span><span>INDEPENDENT / PROJECT-BASED</span></div><h2>Writer, Editor & Literary Translator</h2><p class="cv-sub">Writing · Translation · Literary adaptation · Proofreading</p><ul><li>Work with original writing, editorial revision, proofreading and text development.</li><li>Undertake literary translation and adaptation, including long-form fiction projects and cross-language research.</li><li>Use dictionaries and contextual research to preserve tone, meaning, voice and narrative consistency.</li><li>Support academic and professional texts through language revision, structure and formatting review.</li></ul></article>
+    <article class="cv-entry"><div class="cv-entry-meta mono"><span>PROJECT-BASED</span><span>EDUCATION / ACADEMIC SUPPORT</span></div><h2>Academic Tutor & Learning Support</h2><p class="cv-sub">Tutoring · Writing support · Learning materials</p><ul><li>Provided individual learning support and tutoring for students around 10–14 years old.</li><li>Adapted explanations and learning activities to different learning needs and levels.</li><li>Supported academic writing, revision and the organization of study materials.</li></ul></article>
+  </div></section>
+  <section class="cv-section"><div class="cv-label mono">03 / SELECTED PROJECTS</div><div class="cv-content project-records">
+    <div><span class="mono">CLIENT / DIGITAL PRESENCE</span><h3>PRODUZAÊ</h3><p>Institutional website and digital communication for an audiovisual production initiative.</p></div>
+    <div><span class="mono">INDEPENDENT / WEB & EDITORIAL</span><h3>KIRI · KASUMI</h3><p>Independent concepts exploring sound culture, fashion, image and digital archiving.</p></div>
+    <div><span class="mono">WEB / COMMUNITY</span><h3>UDINESE CALCIO BRASIL</h3><p>Football-focused web project with structured content, player information and custom visual components.</p></div>
+    <div><span class="mono">PERSONAL / PORTFOLIO</span><h3>N9 — PROJECT ARCHIVE</h3><p>Digital archive documenting selected work, experiments and creative collaborations.</p></div>
+  </div></section>
+  <section class="cv-section"><div class="cv-label mono">04 / EDUCATION</div><div class="cv-content">
+    <article class="cv-entry"><div class="cv-entry-meta mono"><span>UNDERGRADUATE STUDIES</span><span>BAHIA, BRAZIL</span></div><h2>Universidade Estadual de Santa Cruz (UESC)</h2><p class="cv-sub">Geography — undergraduate studies</p><p>Completed part of the undergraduate program in Geography. Studies were interrupted during the COVID-19 pandemic; no degree was awarded.</p></article>
+    <article class="cv-entry"><div class="cv-entry-meta mono"><span>PROFESSIONAL COURSE</span><span>GRAPHIC & WEB DESIGN</span></div><h2>Microlins</h2><p class="cv-sub">Graphic Design and Web Design</p><p>Professional training in graphic and web design.</p></article>
+    <article class="cv-entry"><div class="cv-entry-meta mono"><span>ONGOING</span><span>INDEPENDENT LEARNING</span></div><h2>Continuous technical & artistic practice</h2><p class="cv-sub">Front-end development · Visual arts · Languages · Editorial practice</p><p>Ongoing independent study and practical development through personal projects, client work, research and experimentation.</p></article>
+  </div></section>
+  <section class="cv-section"><div class="cv-label mono">05 / SKILLS</div><div class="cv-content skills-grid">
+    <div><h3>DESIGN</h3><p>Graphic design · Web design · Visual identity · Editorial layout · Art direction · Visual research</p></div>
+    <div><h3>DEVELOPMENT</h3><p>HTML5 · CSS3 · JavaScript · Responsive design · Git · GitHub · Front-end implementation</p></div>
+    <div><h3>LANGUAGE</h3><p>Writing · Editing · Proofreading · Literary translation · Literary adaptation · Research</p></div>
+    <div><h3>CREATIVE PRACTICE</h3><p>Illustration · Drawing · Painting · Visual experimentation · Concept development</p></div>
+  </div></section>
+  <section class="cv-section"><div class="cv-label mono">06 / COLLABORATION</div><div class="cv-content"><p class="cv-lead">Remote, independent and cross-disciplinary.</p><p>Professional and creative collaborations have connected projects and people in Brazil, Chile, Uruguay, Canada, England, Thailand and the United States.</p><p class="cv-sub">Languages: Portuguese (native); English (professional working use); Spanish, French and Italian (translation and language work, with proficiency levels to be specified).</p></div></section>
+  <section class="cv-footer-cta"><p class="mono">FOR PROFESSIONAL INQUIRIES, PROJECTS & COLLABORATIONS</p><a href="mailto:leecalmon@gmail.com">GET IN TOUCH ↗</a></section>
+</main>
+<footer class="footer"><a class="brand" href="index.html">LEE<span>®</span></a><span class="mono">CONFIDENTIALITY RESPECTED / SELECTED WORK ONLY</span><span class="mono">© <span id="year">2026</span> LEE CAVALCANTI</span><a class="mono" href="#">BACK TO TOP ↑</a></footer>
+</body></html>''',
+"burrow.html": r'''<!doctype html>
+<html lang="en" data-theme="night">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050505"><title>The Burrow — Lee Cavalcanti</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head>
+<body class="burrow-page cursor-glow"><div class="cursor-light" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<header class="topbar burrow-top"><a class="brand" href="index.html">LEE<span>®</span></a><div class="top-meta"><span class="live-dot"></span><span>LOWER THE VOLUME</span></div><nav class="nav"><a href="index.html">SURFACE ↗</a><a href="cv.html">CV</a></nav><div class="utilities"><div class="clock"><span id="clock">--:--:--</span><small>BRT</small></div><button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-icon">☼</span><span class="theme-label">DAY MODE</span></button></div></header>
+<main class="burrow-main">
+  <div class="burrow-entry mono"><span>YOU FOUND A SIDE DOOR.</span><span>NO BRIEF. NO DEADLINE.</span></div>
+  <section class="burrow-hero"><p class="mono">N9 / PRIVATE ROOM / 001</p><h1>the<br><em>burrow.</em></h1><p class="burrow-sub">A quieter corner of the internet.<br>Stay a little. There is no particular reason to hurry.</p><div class="burrow-ascii" aria-hidden="true">　　　　.　　✦　　　　　.<br>　　.　　　　　＿＿<br>　　　　　　／　　 ＼<br>　　✧　　 /　・　・　\　　.<br>　　　　　|　　⌒　　|<br>　　　.　　\　 ＿　 /<br>　　　　　　￣￣￣　　　✦</div>
+  </section>
+  <section class="burrow-note"><span class="mono">A NOTE FROM LEE</span><p>This is the part that doesn't need to become a service, a case study or a polished presentation. Just a small collection of details, interests and passing thoughts. A human being behind the tabs.</p></section>
+  <section class="burrow-facts"><div class="burrow-section-title mono">PERSONAL INDEX <span>NOT A PERFORMANCE REVIEW</span></div>
+    <div class="fact-grid">
+      <article class="fact"><span class="mono">01 / NAME</span><h2>Lee.</h2><p>He / him. An independent creative from Northeast Brazil. Usually somewhere between a notebook, a browser tab and an unfinished idea.</p></article>
+      <article class="fact"><span class="mono">02 / AGE</span><h2>30 <small>years</small></h2><p>Born in July 1996. Old enough to know better, curious enough to keep looking.</p></article>
+      <article class="fact"><span class="mono">03 / TYPE</span><h2>INTJ</h2><p>Private by default. Analytical, independent, observant. Prefers depth over noise and a little room to think.</p></article>
+      <article class="fact"><span class="mono">04 / SKY</span><h2>Cancer ♋</h2><p>Cancer Sun · Taurus Rising · Aries Moon · Gemini Venus. A small celestial footnote.</p></article>
+      <article class="fact"><span class="mono">05 / PLACE</span><h2>Bahia.</h2><p>Atlantic coast, green edges, salt air, rain, long silences. Home is somewhere between forest and sea.</p></article>
+      <article class="fact"><span class="mono">06 / CURRENT MODE</span><h2>Do not disturb.</h2><p>Homebody tendencies. Quiet mornings, late-night tabs, books, music and the occasional digital rabbit hole.</p></article>
+    </div>
+  </section>
+  <section class="burrow-interests"><div class="burrow-section-title mono">THINGS THAT STAY OPEN IN MY HEAD <span>SELECTED INTERESTS</span></div><div class="interest-cloud"><span>Literature</span><span>History</span><span>Folklore</span><span>Architecture</span><span>Mythology</span><span>Cinema</span><span>Music</span><span>Philosophy</span><span>Languages</span><span>Painting</span><span>Ocean</span><span>Night sky</span><span>Old websites</span><span>Digital archives</span></div></section>
+  <section class="burrow-small-things"><div class="burrow-section-title mono">SMALL, IMPORTANT DATA <span>VERSION 1.0</span></div><div class="small-list"><div><span class="mono">FAVOURITE FOOD</span><b>Still classified.</b></div><div><span class="mono">FAVOURITE GAME</span><b>Currently undisclosed.</b></div><div><span class="mono">COMFORT ZONE</span><b>Sea air, silence, warm drinks.</b></div><div><span class="mono">IDEAL EVENING</span><b>A book, a quiet soundtrack, no rush.</b></div><div><span class="mono">CURRENT QUEST</span><b>Making a life with more room to breathe.</b></div></div></section>
+  <section class="burrow-exit"><p class="serif">You can go back now.<br>Or stay for one more minute.</p><a href="index.html" class="exit-link mono">↑ RETURN TO THE SURFACE</a></section>
+</main>
+<footer class="footer"><a class="brand" href="index.html">LEE<span>®</span></a><span class="mono">A SMALL ROOM ON THE INTERNET</span><span class="mono">© <span id="year">2026</span></span><a class="mono" href="index.html">EXIT ↑</a></footer>
+</body></html>''',
+"css/style.css": r'''/* LEE CAVALCANTI — DARK INTERFACE / DAY-NIGHT SYSTEM */
+:root{--bg:#050505;--surface:#0b0b0b;--surface2:#111;--text:#e8e8e4;--muted:#92928a;--faint:#55564f;--line:#292923;--accent:#c8ff00;--accent-dim:#849f17;--shadow:rgba(200,255,0,.12);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--serif:"Newsreader",Georgia,serif}
+html[data-theme="day"]{--bg:#e9e9e2;--surface:#f2f2eb;--surface2:#ddded5;--text:#151711;--muted:#55594e;--faint:#777b70;--line:#c5c8bb;--accent:#4a6800;--accent-dim:#6b8421;--shadow:rgba(74,104,0,.12);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.7;transition:background .35s,color .35s;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--accent);color:var(--bg)}.grain{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}.cursor-light{position:fixed;z-index:19;pointer-events:none;width:430px;height:430px;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(200,255,0,.105) 0,rgba(200,255,0,.045) 22%,rgba(200,255,0,.012) 48%,transparent 70%);opacity:0;transition:opacity .25s;mix-blend-mode:screen}.cursor-glow:hover .cursor-light{opacity:1}.skip{position:absolute;top:-50px;left:15px;background:var(--accent);color:var(--bg);padding:8px;z-index:40}.skip:focus{top:10px}.mono{font:10px var(--mono);letter-spacing:.09em}.topbar{height:76px;margin:0 5.2%;display:grid;grid-template-columns:1fr 1.3fr 1.6fr auto;align-items:center;border-bottom:1px solid var(--line);position:relative;z-index:25}.brand{font:800 20px var(--sans);letter-spacing:-.11em}.brand span{color:var(--accent);font:10px var(--mono);vertical-align:top;margin-left:4px}.top-meta{display:flex;align-items:center;gap:9px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}.live-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}.top-sep{color:var(--faint)}.nav{display:flex;gap:clamp(14px,2.5vw,34px);justify-content:flex-end}.nav a,.theme-toggle,.clock{font:9px var(--mono);letter-spacing:.08em}.nav a{color:var(--muted);transition:color .2s}.nav a:hover,.nav a:focus-visible{color:var(--accent)}.utilities{display:flex;align-items:center;gap:20px;margin-left:30px}.clock{display:flex;gap:6px;align-items:center;color:var(--text);white-space:nowrap}.clock small{color:var(--faint);font-size:8px}.theme-toggle{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 10px;cursor:pointer;white-space:nowrap}.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}.theme-icon{font-size:13px;color:var(--accent)}.hero{min-height:calc(100vh - 76px);padding:30px 5.2% 26px;display:flex;flex-direction:column;position:relative;overflow:hidden}.hero-topline{display:flex;justify-content:space-between;color:var(--faint);font-size:9px}.hero-content{width:min(100%,1150px);margin:auto}.hero-index{font-size:9px;color:var(--accent);letter-spacing:.13em;margin:0 0 20px}.hero h1{font-size:clamp(80px,15vw,220px);line-height:.72;letter-spacing:-.115em;font-weight:800;margin:0;position:relative}.hero h1 .outline{color:transparent;-webkit-text-stroke:1px var(--text)}.hero h1 i{font:12px var(--mono);color:var(--accent);position:absolute;top:0;margin-left:12px}.hero-bottom{display:flex;justify-content:space-between;align-items:end;margin-top:55px}.hero-statement{font-size:clamp(16px,2vw,23px);line-height:1.55;margin:0;letter-spacing:-.04em}.hero-statement em{font-family:var(--serif);font-size:1.25em;color:var(--muted);font-weight:400}.hero-location{display:flex;gap:12px;color:var(--muted);font-size:9px;line-height:1.8}.crosshair{font-size:25px;color:var(--accent)}.hero-scroll{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:8px}.scroll-line{height:1px;width:55px;background:var(--line)}.hero-coordinate{position:absolute;right:5.2%;bottom:26px;color:var(--faint);font-size:8px}.section-wrap{padding:110px 5.2%;border-top:1px solid var(--line)}.section-tag{display:flex;align-items:center;gap:15px;color:var(--accent);font-size:9px}.section-tag span:first-child{color:var(--faint)}.tag-right{margin-left:auto;color:var(--faint)}.manifesto-grid,.work-heading,.contact-grid,.map-grid{display:grid;grid-template-columns:1fr .8fr;gap:9%;margin-top:65px}.manifesto h2,.work-heading h2,.contact h2,.map-grid h2{font-size:clamp(44px,6vw,82px);line-height:.98;letter-spacing:-.085em;font-weight:600;margin:0}.manifesto h2 em,.work-heading h2 em,.contact h2 em,.map-grid h2 em{font-family:var(--serif);font-weight:400;color:var(--accent)}.manifesto-copy{max-width:490px;color:var(--muted)}.manifesto-copy .lead{font-size:19px;color:var(--text);line-height:1.55}.arrow-link{display:inline-flex;gap:15px;align-items:center;color:var(--accent);font:10px var(--mono);border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:18px}.arrow-link span{font-size:15px}.work-heading p{align-self:end;max-width:330px;color:var(--muted)}.work-filters{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:20px 0 13px;margin-top:48px}.filter{border:1px solid transparent;background:transparent;color:var(--muted);font:9px var(--mono);padding:7px 10px;cursor:pointer}.filter.active,.filter:hover{border-color:var(--line);color:var(--accent)}.filter span{color:var(--faint)}.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 22px;margin-top:28px}.work-card[hidden]{display:none}.work-card.wide{grid-column:span 2}.work-art{height:310px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;position:relative;overflow:hidden;transition:filter .3s,transform .3s}.work-card.wide .work-art{height:390px}.work-art:hover{filter:brightness(1.18)}.art-meta,.art-foot{font-size:8px;position:relative;z-index:1;color:inherit}.work-art b{align-self:center;text-align:center;font-size:clamp(54px,9vw,120px);line-height:.85;letter-spacing:-.1em;font-weight:800}.work-art b span{font:12px var(--mono);vertical-align:top;color:var(--accent)}.art-produzae{background:radial-gradient(circle at 55% 45%,#344a30,#10190f 65%,#090c09);color:#e7eddf}.art-kiri{background:radial-gradient(circle at 60% 50%,#512342,#1a101b 65%,#09070a);color:#f4dced}.art-kiri b{letter-spacing:.02em}.art-kasumi{background:linear-gradient(135deg,#d0c9ba,#83877e 55%,#323a33);color:#1d241d}.art-kasumi b{font:120px var(--serif)}.art-surf{background:linear-gradient(140deg,#41645d,#19312d 60%,#09110f);color:#e2eee5}.art-surf b{font-size:clamp(45px,7vw,90px);text-align:left;align-self:flex-start}.art-udinese{background:linear-gradient(140deg,#111a16,#385140 52%,#0b100c);color:#edf1e8}.art-udinese b{font-size:clamp(45px,7vw,90px)}.art-n9{background:radial-gradient(circle at center,#1b3924,#0b130d 68%,#060806);color:var(--accent)}.art-n9 b{font:800 clamp(90px,13vw,160px) var(--mono)}.art-n9 b span{color:var(--text)}.art-burrow{background:radial-gradient(ellipse at 50% 110%,#333b24,#151810 50%,#090a08);color:#d4dfbf}.art-burrow b{font:100px var(--serif);color:var(--accent)}.work-caption{display:flex;justify-content:space-between;gap:15px;padding-top:15px}.work-caption .mono{font-size:8px;color:var(--accent-dim)}.work-caption h3{font-size:16px;letter-spacing:-.04em;margin:6px 0}.work-caption p{font-size:11px;color:var(--muted);margin:0}.work-year{font-size:9px;color:var(--faint);white-space:nowrap}.archive-cta{display:flex;justify-content:space-between;align-items:center;margin-top:45px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint)}.statement-band{min-height:210px;background:var(--accent);color:#10120a;display:flex;align-items:center;justify-content:space-around;gap:20px;padding:35px 5.2%}.statement-band .mono{font-size:9px}.statement-symbol{font-size:34px}.statement-band .serif{font:italic clamp(30px,5vw,60px) var(--serif)}.contact-grid{align-items:end}.contact-grid>div:first-child p{max-width:360px;color:var(--muted);margin-top:25px}.contact-links{border-top:1px solid var(--line)}.contact-links a{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.contact-links span{color:var(--faint);font:9px var(--mono)}.contact-links b{font:11px var(--mono);font-weight:400}.contact-links a:hover b{color:var(--accent)}.map-grid{align-items:center}.map-grid p{max-width:390px;color:var(--muted);margin:25px 0}.map-coords{font-size:8px;color:var(--accent-dim)}.map-frame{height:300px;position:relative;border:1px solid var(--line);filter:grayscale(1) invert(.88) contrast(.85)}.map-frame iframe{width:100%;height:100%;border:0}.map-open{position:absolute;right:10px;bottom:10px;background:var(--bg);color:var(--text);padding:9px 11px;font-size:8px}.footer{min-height:80px;margin:0 5.2%;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--faint);font-size:8px}.footer .brand{color:var(--text)}.footer>a:last-child{color:var(--accent)}/* CV */.cv-page{padding:0 8%}.cv-top{display:flex;justify-content:space-between;gap:15px;padding:24px 0;color:var(--faint);font-size:8px;border-bottom:1px solid var(--line)}.cv-top a{color:var(--accent)}.cv-hero{display:grid;grid-template-columns:1fr 230px;gap:40px;padding:85px 0 70px;border-bottom:1px solid var(--line)}.cv-kicker{color:var(--accent);font-size:9px}.cv-hero h1{font-size:clamp(70px,11vw,140px);line-height:.8;letter-spacing:-.1em;margin:28px 0}.cv-hero h1 em{font:italic 1em var(--serif);color:var(--accent)}.cv-role{font-size:16px;color:var(--muted)}.cv-side{align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:22px}.cv-stamp{width:90px;height:90px;border:1px solid var(--accent);border-radius:50%;display:grid;place-content:center;text-align:center;font-size:30px;line-height:1;font-weight:700}.cv-stamp span{color:var(--accent);font:10px var(--mono)}.cv-side p{font-size:8px;line-height:2;color:var(--muted)}.cv-email{font:9px var(--mono);color:var(--accent)}.cv-summary,.cv-section{display:grid;grid-template-columns:220px 1fr;gap:50px;padding:55px 0;border-bottom:1px solid var(--line)}.cv-label{color:var(--accent);font-size:9px}.cv-content{max-width:850px}.cv-lead{font-size:22px;line-height:1.5;letter-spacing:-.04em;color:var(--text);margin:0 0 18px}.cv-summary p:not(.cv-lead),.cv-content>p{color:var(--muted);font-size:13px}.cv-entry{padding:0 0 40px;margin:0 0 38px;border-bottom:1px solid var(--line)}.cv-entry:last-child{padding:0;margin:0;border:0}.cv-entry-meta{display:flex;justify-content:space-between;gap:15px;color:var(--accent-dim);font-size:8px;margin-bottom:14px}.cv-entry h2{font-size:23px;letter-spacing:-.05em;margin:0 0 5px}.cv-sub{font:9px var(--mono)!important;color:var(--faint)!important}.cv-entry ul{padding-left:18px;color:var(--muted);font-size:12px}.cv-entry li{padding:3px 0}.project-records{display:grid;grid-template-columns:1fr 1fr;gap:28px}.project-records>div{border-top:1px solid var(--line);padding-top:13px}.project-records span,.skills-grid h3{font:8px var(--mono);color:var(--accent-dim)}.project-records h3{font-size:17px;margin:8px 0}.project-records p,.skills-grid p{font-size:11px;color:var(--muted)}.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.skills-grid h3{margin:0 0 8px}.cv-footer-cta{padding:65px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}.cv-footer-cta p{font-size:8px;color:var(--faint)}.cv-footer-cta a{font:11px var(--mono);color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:7px}/* BURROW */.burrow-page{--accent:#b5c78c;--accent-dim:#87996c}.burrow-top{border-color:#292d25}.burrow-main{max-width:1000px;margin:auto;padding:0 35px}.burrow-entry{display:flex;justify-content:space-between;padding:25px 0;color:var(--faint);font-size:8px}.burrow-hero{min-height:570px;display:flex;flex-direction:column;justify-content:center;position:relative;border-bottom:1px solid var(--line)}.burrow-hero>p:first-child{color:var(--accent);font-size:8px}.burrow-hero h1{font:clamp(90px,16vw,175px)/.72 var(--serif);letter-spacing:-.09em;margin:35px 0}.burrow-hero h1 em{color:var(--accent);font-weight:400}.burrow-sub{font:italic 20px/1.5 var(--serif);color:var(--muted)}.burrow-ascii{position:absolute;right:5%;bottom:75px;color:#87996c;font:12px/1.5 var(--mono);opacity:.55}.burrow-note{display:grid;grid-template-columns:180px 1fr;gap:40px;padding:65px 0;border-bottom:1px solid var(--line)}.burrow-note>span,.burrow-section-title{font-size:8px;color:var(--accent)}.burrow-note p{max-width:620px;font:22px/1.55 var(--serif);color:#c0c3b7;margin:0}.burrow-facts,.burrow-interests,.burrow-small-things{padding:60px 0;border-bottom:1px solid var(--line)}.burrow-section-title{display:flex;justify-content:space-between;gap:15px;margin-bottom:30px}.burrow-section-title span{color:var(--faint)}.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.fact{background:var(--bg);padding:25px;min-height:210px}.fact>span{color:var(--accent-dim);font-size:8px}.fact h2{font:42px var(--serif);margin:25px 0 8px;color:var(--text)}.fact h2 small{font:12px var(--mono);color:var(--muted)}.fact p{font-size:11px;color:var(--muted);margin:0}.interest-cloud{display:flex;flex-wrap:wrap;gap:10px}.interest-cloud span{padding:10px 14px;border:1px solid var(--line);border-radius:30px;color:#b8bdad;font:10px var(--mono)}.small-list{border-top:1px solid var(--line)}.small-list>div{display:grid;grid-template-columns:220px 1fr;gap:25px;padding:15px 0;border-bottom:1px solid var(--line)}.small-list span{font-size:8px;color:var(--faint)}.small-list b{font:12px var(--serif);font-weight:400;color:#c6c9bd}.burrow-exit{text-align:center;padding:90px 0}.burrow-exit p{font:italic 38px/1.2 var(--serif);color:#c3c8b7}.exit-link{display:inline-block;color:var(--accent);font-size:9px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:15px}
+@media(max-width:900px){.topbar{grid-template-columns:auto 1fr auto}.top-meta{display:none}.nav{gap:15px}.utilities{margin-left:18px;gap:10px}.theme-label{display:none}.hero h1{font-size:16vw}.manifesto-grid,.work-heading,.contact-grid,.map-grid{gap:35px}.cv-page{padding:0 5%}.cv-summary,.cv-section{grid-template-columns:150px 1fr;gap:25px}}
+@media(max-width:650px){.topbar{height:65px;margin:0 5%;grid-template-columns:1fr auto}.nav{position:absolute;top:65px;left:0;right:0;justify-content:center;padding:13px 5%;background:var(--bg);border-bottom:1px solid var(--line)}.utilities{margin:0 0 0 15px}.clock{font-size:8px}.theme-toggle{padding:6px 8px}.hero{min-height:calc(88vh - 65px);padding:25px 5%}.hero h1{font-size:17vw}.hero-bottom{align-items:flex-start;flex-direction:column;gap:25px;margin-top:38px}.hero-coordinate{display:none}.section-wrap{padding:75px 5%}.manifesto-grid,.work-heading,.contact-grid,.map-grid{grid-template-columns:1fr;margin-top:40px}.manifesto h2,.work-heading h2,.contact h2,.map-grid h2{font-size:56px}.work-grid{grid-template-columns:1fr;gap:35px}.work-card.wide{grid-column:auto}.work-card.wide .work-art,.work-art{height:250px}.work-art b{font-size:70px}.art-kasumi b{font-size:100px}.work-filters{flex-wrap:wrap}.statement-band{min-height:160px;flex-wrap:wrap;justify-content:center;text-align:center}.statement-band .serif{width:100%}.map-frame{height:250px}.footer{margin:0 5%;flex-wrap:wrap;padding:20px 0;font-size:7px}.footer>*{width:45%}.footer>*:nth-child(even){text-align:right}.cv-page{padding:0 5%}.cv-top{flex-wrap:wrap;font-size:7px}.cv-hero{grid-template-columns:1fr;padding:60px 0 45px}.cv-side{display:grid;grid-template-columns:80px 1fr;align-items:center}.cv-side .cv-email{grid-column:1/-1}.cv-summary,.cv-section{grid-template-columns:1fr;gap:20px;padding:38px 0}.cv-lead{font-size:19px}.cv-entry h2{font-size:20px}.cv-entry-meta{font-size:7px}.project-records,.skills-grid{grid-template-columns:1fr}.cv-footer-cta{align-items:flex-start;flex-direction:column}.burrow-main{padding:0 6%}.burrow-entry{font-size:7px}.burrow-hero{min-height:500px}.burrow-hero h1{font-size:27vw}.burrow-ascii{right:0;bottom:35px;font-size:9px}.burrow-note{grid-template-columns:1fr;gap:18px;padding:45px 0}.burrow-note p{font-size:19px}.fact-grid{grid-template-columns:1fr 1fr}.fact{padding:17px;min-height:190px}.fact h2{font-size:32px}.burrow-section-title{font-size:7px}.small-list>div{grid-template-columns:130px 1fr;gap:12px}.small-list b{font-size:11px}.burrow-exit p{font-size:30px}}
+@media(hover:none),(pointer:coarse){.cursor-light{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+''',
+"js/main.js": r'''(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector("#theme-toggle");
+  const saved = (() => { try { return localStorage.getItem("lee-theme"); } catch (_) { return null; } })();
+  if (saved === "day" || saved === "night") root.dataset.theme = saved;
+
+  function updateThemeButton() {
+    if (!toggle) return;
+    const day = root.dataset.theme === "day";
+    const icon = toggle.querySelector(".theme-icon");
+    const label = toggle.querySelector(".theme-label");
+    if (icon) icon.textContent = day ? "☾" : "☼";
+    if (label) label.textContent = day ? "NIGHT MODE" : "DAY MODE";
+    toggle.setAttribute("aria-label", day ? "Switch to night mode" : "Switch to day mode");
+  }
+  updateThemeButton();
+  toggle?.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "day" ? "night" : "day";
+    try { localStorage.setItem("lee-theme", root.dataset.theme); } catch (_) {}
+    updateThemeButton();
+  });
+
+  const clock = document.querySelector("#clock");
+  function updateClock() {
+    if (!clock) return;
+    clock.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "America/Bahia", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+  }
+  updateClock();
+  window.setInterval(updateClock, 1000);
+
+  const year = document.querySelector("#year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const filters = document.querySelectorAll(".filter");
+  const cards = document.querySelectorAll(".work-card");
+  filters.forEach((button) => button.addEventListener("click", () => {
+    const kind = button.dataset.filter;
+    filters.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    cards.forEach((card) => {
+      card.hidden = kind !== "all" && card.dataset.kind !== kind;
+    });
+  }));
+
+  const light = document.querySelector(".cursor-light");
+  if (light && window.matchMedia("(pointer:fine)").matches) {
+    window.addEventListener("pointermove", (event) => {
+      light.style.left = `${event.clientX}px`;
+      light.style.top = `${event.clientY}px`;
+    }, { passive: true });
+  }
+})();'''
+}
+
+for rel, content in files.items():
+    (root / rel).write_text(content, encoding="utf-8")
+
+zip_path = Path("/mnt/data/lee-cavalcanti-dark-site.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+    for path in root.rglob("*"):
+        if path.is_file():
+            archive.write(path, path.relative_to(root))
+
+print(f"Created {zip_path}")
+print("Included: index.html, cv.html, burrow.html, css/style.css, js/main.js")
