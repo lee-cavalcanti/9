@@ -618,6 +618,52 @@
         color: inherit;
       }
     }
+    @media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  body {
+    print-color-adjust: economy;
+    -webkit-print-color-adjust: economy;
+  }
+
+  .hero {
+    padding-top: 10px;
+  }
+
+  .section {
+    padding: 22px 0;
+  }
+
+  .profile-grid {
+    gap: 35px;
+  }
+
+  .experience {
+    grid-template-columns: 135px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+  }
+
+  .section-header {
+    margin-bottom: 20px;
+  }
+
+  .project,
+  .skill-card {
+    background: #fff;
+  }
+
+  .projects-grid {
+    gap: 8px;
+  }
+
+  .button {
+    display: none;
+  }
+}
   </style>
 </head>
 
@@ -628,14 +674,14 @@
       <a class="brand" href="index.html">LC<span> / 09</span></a>
 
       <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="#profile">Profile</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Expertise</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
+  <a href="index.html">Home</a>
+  <a href="#profile">Profile</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Expertise</a>
+  <a href="#contact">Contact</a>
+  <a href="burrow.html">Burrow</a>
+</nav>
       <div class="status">
         <span class="status-dot"></span>
         PROFESSIONAL PROFILE
@@ -648,10 +694,10 @@
     <section class="hero">
       <div class="container">
 
-        <div class="eyebrow">Curriculum Vitae / Professional Record — 001</div>
-
-        <h1>LEE<br><span>CAVALCANTI.</span></h1>
-
+<div class="eyebrow">
+  CURRICULUM VITAE / PROFESSIONAL RECORD — 001
+</div>
+<h1>LEE<br><span>CAVALCANTI.</span></h1>
         <p class="hero-subtitle">
           Independent Designer, Web Developer, Writer & Translator.
           Building digital experiences through design, technology,
@@ -666,14 +712,18 @@
           </div>
 
           <div class="hero-actions">
-            <button class="button primary" onclick="window.print()">
-              Download / Print CV
-            </button>
-            <a class="button" href="index.html">Back to website</a>
-          </div>
-        </div>
+  <button class="button primary" onclick="window.print()">
+    Download / Print CV
+  </button>
 
-      </div>
+  <a class="button" href="index.html">
+    Back to website
+  </a>
+
+  <a class="button" href="https://github.com/lee-cavalcanti">
+    GitHub
+  </a>
+</div>
     </section>
 
     <section class="container profile-grid" id="profile">
@@ -965,35 +1015,35 @@
 
         <div class="two-column">
 
-          <div class="language-list">
-            <div class="language">
-              <span>Portuguese</span>
-              <span>Native language</span>
-            </div>
-            <div class="language">
-              <span>English</span>
-              <span>Professional use</span>
-            </div>
-            <div class="language">
-              <span>Spanish</span>
-              <span>Translation / Language work</span>
-            </div>
-          </div>
+       <div class="language-list">
+  <div class="language">
+    <span>Portuguese</span>
+    <span>Native</span>
+  </div>
+  <div class="language">
+    <span>English</span>
+    <span>Professional working use</span>
+  </div>
+  <div class="language">
+    <span>Spanish</span>
+    <span>Language and translation work</span>
+  </div>
+</div>
 
-          <div class="language-list">
-            <div class="language">
-              <span>French</span>
-              <span>Translation / Language work</span>
-            </div>
-            <div class="language">
-              <span>Italian</span>
-              <span>Translation / Language work</span>
-            </div>
-            <div class="language">
-              <span>Polish</span>
-              <span>Literary source material</span>
-            </div>
-          </div>
+<div class="language-list">
+  <div class="language">
+    <span>French</span>
+    <span>Language and translation work</span>
+  </div>
+  <div class="language">
+    <span>Italian</span>
+    <span>Language and translation work</span>
+  </div>
+  <div class="language">
+    <span>Polish</span>
+    <span>Literary translation source language</span>
+  </div>
+</div>
 
         </div>
       </div>
