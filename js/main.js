@@ -1,249 +1,213 @@
 
-/* =========================================
-   LEE CAVALCANTI / 09
-   GLOBAL INTERACTIONS
-   ========================================= */
-
-"use strict";
+/* =========================================================
+   LEE CAVALCANTI® — 09
+   MAIN JAVASCRIPT
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  /* -----------------------------------------
-     THEME: DAY / NIGHT
-  ----------------------------------------- */
+  const root = document.documentElement;
 
-  const THEME_KEY = "lee-theme";
-  const VALID_THEMES = ["dark", "light"];
+  /* 01. THEME SWITCHER */
 
-  const themeToggle = document.getElementById("themeToggle");
-
-  const getPreferredTheme = () => {
-    return window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
-  };
+  const themeButton = document.getElementById("theme-toggle");
+  const themeIcon = document.querySelector(".theme-icon");
+  const themeLabel = document.querySelector(".theme-label");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   const getSavedTheme = () => {
     try {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-
-      return VALID_THEMES.includes(savedTheme)
-        ? savedTheme
-        : null;
+      return localStorage.getItem("lee-theme");
     } catch (error) {
       return null;
     }
   };
 
-  let currentTheme = getSavedTheme() || getPreferredTheme();
+  const saveTheme = (theme) => {
+    try {
+      localStorage.setItem("lee-theme", theme);
+    } catch (error) {
+      // The theme remains functional if storage is unavailable.
+    }
+  };
 
-  function updateThemeButton() {
-    const button = document.getElementById("themeToggle");
+  const applyTheme = (theme) => {
+    const selectedTheme = theme === "day" ? "day" : "night";
+    const isDay = selectedTheme === "day";
 
-    if (!button) return;
+    root.setAttribute("data-theme", selectedTheme);
+    root.style.colorScheme = isDay ? "light" : "dark";
 
-    const icon = button.querySelector(".theme-icon");
-    const label = button.querySelector(".theme-label");
+    if (themeButton) {
+      themeButton.setAttribute(
+        "aria-label",
+        isDay ? "Switch to night mode" : "Switch to day mode"
+      );
 
-    const isDark = currentTheme === "dark";
-
-    if (icon) {
-      icon.textContent = isDark ? "☼" : "☾";
+      themeButton.setAttribute(
+        "aria-pressed",
+        String(isDay)
+      );
     }
 
-    if (label) {
-      label.textContent = isDark ? "Day mode" : "Night mode";
+    if (themeIcon) {
+      themeIcon.textContent = isDay ? "☾" : "☼";
     }
 
-    button.setAttribute(
-      "aria-label",
-      isDark ? "Switch to day mode" : "Switch to night mode"
-    );
-
-    button.setAttribute("aria-pressed", String(!isDark));
-  }
-
-  function applyTheme(theme, save = true) {
-    if (!VALID_THEMES.includes(theme)) {
-      theme = "dark";
+    if (themeLabel) {
+      themeLabel.textContent = isDay ? "NIGHT MODE" : "DAY MODE";
     }
 
-    currentTheme = theme;
-
-    document.body.dataset.theme = currentTheme;
-
-    if (save) {
-      try {
-        localStorage.setItem(THEME_KEY, currentTheme);
-      } catch (error) {
-        // Theme still works when storage is unavailable.
-      }
+    if (themeMeta) {
+      themeMeta.setAttribute(
+        "content",
+        isDay ? "#e9e9e1" : "#050505"
+      );
     }
+  };
 
-    updateThemeButton();
-  }
+  const savedTheme = getSavedTheme();
 
-  function createThemeButton() {
-    let button = document.getElementById("themeToggle");
+  applyTheme(
+    savedTheme === "day" || savedTheme === "night"
+      ? savedTheme
+      : "night"
+  );
 
-    if (!button) {
-      button = document.createElement("button");
-
-      button.id = "themeToggle";
-      button.className = "theme-toggle";
-      button.type = "button";
-
-      button.innerHTML = `
-        <span class="theme-icon" aria-hidden="true"></span>
-        <span class="theme-label"></span>
-      `;
-
-      document.body.appendChild(button);
-    }
-
-    button.addEventListener("click", () => {
-      const nextTheme =
-        currentTheme === "dark" ? "light" : "dark";
+  if (themeButton) {
+    themeButton.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme");
+      const nextTheme = currentTheme === "day" ? "night" : "day";
 
       applyTheme(nextTheme);
+      saveTheme(nextTheme);
     });
-
-    updateThemeButton();
   }
 
-  applyTheme(currentTheme);
-  createThemeButton();
-
-
-  /* -----------------------------------------
-     REAL-TIME CLOCK
-     BAHIA / BRAZIL
-  ----------------------------------------- */
-
-  const TIME_ZONE = "America/Bahia";
+  /* 02. LOCAL CLOCK */
 
   const clock = document.getElementById("clock");
-  const date = document.getElementById("date");
 
-  const timeFormatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: TIME_ZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  });
+  const updateClock = () => {
+    if (!clock) return;
 
-  const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: TIME_ZONE,
-    day: "2-digit",
-    month: "short",
-    year: "numeric"
-  });
-
-  function updateClock() {
-    const now = new Date();
-
-    if (clock) {
-      clock.textContent = timeFormatter.format(now);
+    try {
+      clock.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "America/Bahia",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(new Date());
+    } catch (error) {
+      clock.textContent = "--:--:--";
     }
+  };
 
-    if (date) {
-      date.textContent = dateFormatter.format(now);
-    }
+  updateClock();
+
+  if (clock) {
+    window.setInterval(updateClock, 1000);
   }
 
-  if (clock || date) {
-    updateClock();
+  /* 03. AUTOMATIC COPYRIGHT YEAR */
 
-    setInterval(updateClock, 1000);
-  }
+  const yearElements = document.querySelectorAll("#year");
+  const currentYear = new Date().getFullYear();
 
+  yearElements.forEach((element) => {
+    element.textContent = currentYear;
+  });
 
-  /* -----------------------------------------
-     CURSOR FLASHLIGHT
-  ----------------------------------------- */
+  /* 04. PROJECT FILTERS */
+
+  const filters = document.querySelectorAll(".filter");
+  const cards = document.querySelectorAll(".work-card");
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedFilter = button.dataset.filter;
+
+      filters.forEach((filter) => {
+        const isActive = filter === button;
+
+        filter.classList.toggle("active", isActive);
+        filter.setAttribute("aria-pressed", String(isActive));
+      });
+
+      cards.forEach((card) => {
+        const category = card.dataset.kind;
+
+        const shouldShow =
+          selectedFilter === "all" ||
+          category === selectedFilter;
+
+        card.hidden = !shouldShow;
+      });
+    });
+  });
+
+  /* 05. SUBTLE CURSOR LIGHT */
+
+  const cursorLight = document.querySelector(".cursor-light");
 
   const supportsFinePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)"
-  );
+  ).matches;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
+  if (cursorLight && supportsFinePointer) {
+    window.addEventListener("pointermove", (event) => {
+      cursorLight.style.setProperty(
+        "--mouse-x",
+        `${event.clientX}px`
+      );
 
-  const canUseFlashlight = () => {
-    return supportsFinePointer.matches &&
-      !prefersReducedMotion.matches;
-  };
-
-  function enableFlashlight() {
-    if (!canUseFlashlight()) {
-      document.body.classList.remove("flashlight-enabled");
-      return;
-    }
-
-    document.body.classList.add("flashlight-enabled");
+      cursorLight.style.setProperty(
+        "--mouse-y",
+        `${event.clientY}px`
+      );
+    });
   }
 
-  function updateFlashlight(event) {
-    if (!canUseFlashlight()) return;
+  /* 06. PRINT / SAVE PDF */
 
-    document.documentElement.style.setProperty(
-      "--cursor-x",
-      `${event.clientX}px`
-    );
+  const printButton = document.querySelector("[data-print]");
 
-    document.documentElement.style.setProperty(
-      "--cursor-y",
-      `${event.clientY}px`
-    );
+  if (printButton) {
+    printButton.addEventListener("click", () => {
+      window.print();
+    });
   }
 
-  function resetFlashlight() {
-    document.documentElement.style.setProperty(
-      "--cursor-x",
-      "50vw"
-    );
+  /* 07. SMOOTH INTERNAL NAVIGATION */
 
-    document.documentElement.style.setProperty(
-      "--cursor-y",
-      "50vh"
-    );
-  }
-
-  enableFlashlight();
-
-  document.addEventListener(
-    "pointermove",
-    updateFlashlight,
-    { passive: true }
+  const internalLinks = document.querySelectorAll(
+    'a[href^="#"]'
   );
 
-  document.addEventListener(
-    "pointerleave",
-    resetFlashlight
-  );
+  internalLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
 
-  supportsFinePointer.addEventListener(
-    "change",
-    enableFlashlight
-  );
+      if (!targetId || targetId === "#") return;
 
-  prefersReducedMotion.addEventListener(
-    "change",
-    enableFlashlight
-  );
+      const target = document.querySelector(targetId);
 
+      if (!target) return;
 
-  /* -----------------------------------------
-     CURRENT YEAR
-  ----------------------------------------- */
+      event.preventDefault();
 
-  const yearElements = document.querySelectorAll("[data-year]");
+      target.scrollIntoView({
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
+        block: "start"
+      });
 
-  yearElements.forEach((element) => {
-    element.textContent = new Date().getFullYear();
+      if (history.replaceState) {
+        history.replaceState(null, "", targetId);
+      }
+    });
   });
-
 });
